@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070B16">
+<title>E-Commerce Intelligence — analytics for marketplace sellers</title>
+<meta name="description" content="Read-only analytics and decision-support tool for marketplace sellers: sales, margin, stock and pricing. It never changes listings or prices.">
+<link rel="icon" href="icon.svg">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #dfe4f3; background: #070b16;
+    background-image: radial-gradient(1000px 520px at 8% -8%, rgba(139,92,246,.32), transparent 60%), radial-gradient(800px 460px at 100% 0%, rgba(34,211,238,.16), transparent 55%); background-attachment: fixed; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 70px; }
+  a { color: #a78bfa; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 18px 0 12px; color: #fff; letter-spacing: -.5px; }
+  h2 { font-size: 24px; margin: 46px 0 8px; color: #fff; }
+  .grad { background: linear-gradient(120deg, #c4b5fd, #67e8f9 60%, #6ee7b7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .marca { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 20px; color: #fff; }
+  .marca img { width: 54px; height: 54px; border-radius: 15px; box-shadow: 0 10px 30px rgba(124,58,237,.5); }
+  .sub { font-size: 18px; color: #c4cbe3; max-width: 680px; }
+  .selo { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(52,211,153,.4); background: rgba(52,211,153,.1); color: #86efac; font-weight: 700; font-size: 14px; }
+  .grade { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); margin-top: 16px; }
+  .cartao { border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); border-radius: 18px; padding: 18px 20px; }
+  .cartao b { color: #fff; display: block; margin-bottom: 4px; }
+  .cartao p { margin: 0; color: #b7bfd9; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.09); vertical-align: top; }
+  th { color: #8b95b3; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .sim { color: #86efac; font-weight: 700; } .nao { color: #fca5a5; font-weight: 700; }
+  .galeria { display: flex; gap: 14px; overflow-x: auto; padding: 8px 2px 16px; scroll-snap-type: x mandatory; }
+  .galeria img { height: 470px; width: auto; border-radius: 22px; border: 6px solid #1b2340; box-shadow: 0 18px 40px rgba(0,0,0,.5); scroll-snap-align: start; flex: none; }
+  .nota { border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.08); color: #fde68a; border-radius: 16px; padding: 14px 18px; margin-top: 16px; font-size: 15px; }
+  .peq { color: #8b95b3; font-size: 13.5px; }
+  .ph { background: rgba(251,191,36,.18); color: #fde68a; padding: 0 6px; border-radius: 6px; }
+  footer { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); }
+  ul { padding-left: 20px; } li { margin: 6px 0; color: #c4cbe3; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><img src="icon.svg" alt=""><span>E-Commerce<br><span class="grad">Intelligence</span></span></div>
+  <h1>Know what to sell, restock and reprice — <span class="grad">with your own numbers.</span></h1>
+  <p class="sub">A read-only analytics and decision-support tool for marketplace sellers. It shows sales, profit margin, stock risk and pricing opportunities, and <b>never changes your listings or prices</b>.</p>
+  <span class="selo">Read-only · Seller-authorized · Data stays on the seller's computer</span>
+
+  <h2>What it does</h2>
+  <div class="grade">
+    <div class="cartao"><b>Dashboard</b><p>Revenue, profit, margin and orders by channel and period, with automatic alerts.</p></div>
+    <div class="cartao"><b>Stock control</b><p>Stock by location, minimum and maximum levels, days of coverage, stock-out forecast and purchase list by supplier.</p></div>
+    <div class="cartao"><b>Catalog review</b><p>Suggestions to keep, scale, reduce or remove products, based on sales speed and margin.</p></div>
+    <div class="cartao"><b>Pricing support</b><p>Simulates the price that protects the seller's margin and compares it with similar offers.</p></div>
+    <div class="cartao"><b>Profitability</b><p>ABC curve, loss-making listings and where the profit really comes from.</p></div>
+    <div class="cartao"><b>Finance</b><p>Break-even revenue and monthly result, from the seller's own fixed costs.</p></div>
+  </div>
+
+  <h2>How it uses Mercado Libre data</h2>
+  <p>Everything below is read-only and happens only after the seller authorizes the application with the official OAuth flow.</p>
+  <table>
+    <tr><th>Data</th><th>Source</th><th>Purpose</th></tr>
+    <tr><td>Seller's own listings, orders / sales history, stock and fees</td><td>Official API, authorized by the seller</td><td>Margin, sales speed and stock analysis</td></tr>
+    <tr><td>Public data of comparable listings</td><td>Official API</td><td>Compare similar offers when suggesting a price</td></tr>
+    <tr><td>Product costs and taxes</td><td>Provided by the seller (spreadsheets)</td><td>Real profit calculation</td></tr>
+    <tr><td>Creating, editing, pausing listings or changing prices</td><td class="nao">Never done by the app</td><td>The seller makes every change manually on the marketplace</td></tr>
+  </table>
+  <div class="nota"><b>Current status:</b> today the app works with the sales and listing spreadsheets that the seller exports. The Mercado Libre API integration is the next step and will only be enabled once Mercado Libre authorizes the application.</div>
+
+  <h2>Screenshots</h2>
+  <p class="peq">Screens use fictitious sample data generated by the app.</p>
+  <div class="galeria">
+    <img src="img/acesso.jpg" alt="Access screen" loading="lazy">
+    <img src="img/dashboard.jpg" alt="Dashboard" loading="lazy">
+    <img src="img/insights.jpg" alt="Insights" loading="lazy">
+    <img src="img/estoque.jpg" alt="Stock control" loading="lazy">
+    <img src="img/atencao.jpg" alt="Stock alerts" loading="lazy">
+    <img src="img/compras.jpg" alt="Purchase list" loading="lazy">
+    <img src="img/mercado.jpg" alt="Market study" loading="lazy">
+    <img src="img/catalogo.jpg" alt="Catalog map" loading="lazy">
+  </div>
+
+  <h2>Privacy and security</h2>
+  <ul>
+    <li>Data is stored only on the seller's own device/computer. It is never sold or shared, and there are no ads or tracking.</li>
+    <li>Access is protected by a password created by the seller; the password is stored only as an irreversible hash.</li>
+    <li>The seller can delete all data, including the access, with one button.</li>
+    <li>Authorization uses the official OAuth flow; the seller can revoke it at any time in their Mercado Libre account.</li>
+    <li>Read the full <a href="privacidade.html">Privacy Policy</a> (Portuguese).</li>
+  </ul>
+
+  <h2>Português</h2>
+  <p>O <b>E-Commerce Intelligence</b> é uma ferramenta de análise e apoio à decisão para vendedores de marketplaces: vendas, margem, estoque e preço. Ele <b>só lê dados</b> (com autorização do vendedor) e <b>nunca altera anúncios nem preços</b>: toda mudança é feita manualmente pelo vendedor no Mercado Livre. Os dados ficam apenas no computador do vendedor. Hoje o app trabalha com as planilhas exportadas pelo vendedor; a integração com a API do Mercado Livre só será ativada depois da autorização da aplicação. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+
+  <footer>
+    <p>Developer: Maikon &amp; Roger<br>
+    Contact: <a href="mailto:rgrtec@gmail.com">rgrtec@gmail.com</a></p>
+    <p class="peq">E-Commerce Intelligence is an independent application. Mercado Libre / Mercado Livre, Shopee and Metrizap are trademarks of their respective owners; this application is not affiliated with, sponsored or endorsed by them.</p>
+  </footer>
+</main>
+</body>
+</html>
